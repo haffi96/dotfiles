@@ -1,5 +1,20 @@
 # Shared cross-platform zsh config managed by dotfiles.
 
+# Keep PATH entries unique (several files add the same dirs).
+typeset -U path PATH
+
+# Shared environment and history settings from the dotfiles repo.
+# zsh never reads ~/.profile, so load them here. Resolve the repo via the ~/.zshrc symlink.
+DOTFILES_REPO="${${:-$HOME/.zshrc}:A:h:h}"
+if [[ ! -f "$DOTFILES_REPO/custom/environment" ]]; then
+  DOTFILES_REPO="${DOTFILES_INSTALL_DIR:-$HOME/.local/share/haffi-dotfiles}"
+fi
+export DOTFILES_REPO
+for _dotfiles_part in environment history; do
+  [[ -f "$DOTFILES_REPO/custom/$_dotfiles_part" ]] && source "$DOTFILES_REPO/custom/$_dotfiles_part"
+done
+unset _dotfiles_part
+
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="bira"
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting history kubectl)
@@ -56,17 +71,30 @@ if [[ -s "$HOME/.nvm/nvm.sh" ]]; then
 fi
 
 # pnpm
-export PNPM_HOME="/Users/haffi.mazhar/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+fi
+if [[ -d "$PNPM_HOME" ]]; then
+  case ":$PATH:" in
+    *":$PNPM_HOME:"*) ;;
+    *) export PATH="$PNPM_HOME:$PATH" ;;
+  esac
+fi
 # pnpm end
 
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init - zsh)"
+fi
 
 # env pretty
 alias envpretty='printenv | sort | bat -l dotenv --paging=never'
+
+# Machine-specific config (not tracked in dotfiles).
+if [[ -f "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi

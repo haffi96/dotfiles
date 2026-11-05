@@ -1,24 +1,27 @@
-SSH_ENV="$HOME/.ssh/agent-environment"
+# macOS runs its own Keychain-backed ssh-agent via launchd; only manage one on Linux.
+if [ "$(uname -s)" != "Darwin" ]; then
+  SSH_ENV="$HOME/.ssh/agent-environment"
 
-start_agent() {
-  echo "Initialising new SSH agent..."
-  /usr/bin/ssh-agent | sed 's/^echo/#echo/' > "${SSH_ENV}"
-  echo succeeded
-  chmod 600 "${SSH_ENV}"
-  . "${SSH_ENV}" > /dev/null
-  if [ -t 0 ] || [ -t 1 ]; then
-    /usr/bin/ssh-add
-  fi
-}
-
-# Source SSH settings, if applicable.
-if [ -f "${SSH_ENV}" ]; then
-  . "${SSH_ENV}" > /dev/null
-  ps -ef | grep "${SSH_AGENT_PID}" | grep "ssh-agent$" > /dev/null || {
-    start_agent
+  start_agent() {
+    echo "Initialising new SSH agent..."
+    /usr/bin/ssh-agent | sed 's/^echo/#echo/' > "${SSH_ENV}"
+    echo succeeded
+    chmod 600 "${SSH_ENV}"
+    . "${SSH_ENV}" > /dev/null
+    if [ -t 0 ] || [ -t 1 ]; then
+      /usr/bin/ssh-add
+    fi
   }
-else
-  start_agent
+
+  # Source SSH settings, if applicable.
+  if [ -f "${SSH_ENV}" ]; then
+    . "${SSH_ENV}" > /dev/null
+    ps -ef | grep "${SSH_AGENT_PID}" | grep "ssh-agent$" > /dev/null || {
+      start_agent
+    }
+  else
+    start_agent
+  fi
 fi
 
 export PATH="$PATH:$HOME/.npm/bin"

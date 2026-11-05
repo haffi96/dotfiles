@@ -47,6 +47,7 @@ The base installer always runs these scripts in order:
 ## Stow packages
 
 - `home` -> `~/.zshrc`, `~/.profile`, and `~/.config/aerospace/aerospace.toml` (macOS)
+- Machine-specific shell config goes in `~/.zshrc.local` (untracked, sourced at the end of `.zshrc`)
 - macOS compatibility: `~/.aerospace.toml` -> `~/.config/aerospace/aerospace.toml`
 - `git` -> `~/.gitconfig`
 - `scripts` -> `~/.local/bin/*`
