@@ -48,7 +48,7 @@ The base installer always runs these scripts in order:
 
 - `home` -> `~/.zshrc`, `~/.profile`, and `~/.config/aerospace/aerospace.toml` (macOS)
 - Machine-specific shell config goes in `~/.zshrc.local` (untracked, sourced at the end of `.zshrc`)
-- macOS compatibility: `~/.aerospace.toml` -> `~/.config/aerospace/aerospace.toml`
+- macOS: AeroSpace config is linked only at `~/.config/aerospace/aerospace.toml`; any `~/.aerospace.toml` is moved to `~/.dotfiles-backups` (AeroSpace errors if both exist)
 - `git` -> `~/.gitconfig`
 - `scripts` -> `~/.local/bin/*`
 - `fonts` -> `~/.fonts/*` (linked directly for idempotency)

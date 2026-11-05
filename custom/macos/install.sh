@@ -30,6 +30,9 @@ if [[ -f "${source_aerospace_conf}" ]]; then
   log "Linked AeroSpace config: ${xdg_aerospace_conf} -> ${source_aerospace_conf}"
 fi
 
-backup_conflict "${legacy_aerospace_conf}" "${local_backup_root}" "${xdg_aerospace_conf}"
-ln -sfn "${xdg_aerospace_conf}" "${legacy_aerospace_conf}"
-log "Linked compatibility AeroSpace config: ${legacy_aerospace_conf} -> ${xdg_aerospace_conf}"
+# AeroSpace refuses to load ("Ambiguous config") if both config locations exist,
+# so move any legacy ~/.aerospace.toml out of the way.
+if [[ -e "${legacy_aerospace_conf}" || -L "${legacy_aerospace_conf}" ]]; then
+  backup_conflict "${legacy_aerospace_conf}" "${local_backup_root}"
+  log "Removed legacy AeroSpace config ${legacy_aerospace_conf} (conflicts with ${xdg_aerospace_conf})"
+fi
