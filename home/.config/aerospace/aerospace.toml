@@ -11,6 +11,12 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
 
+# Notify SketchyBar on workspace change so it can highlight the focused workspace.
+# See: https://nikitabobko.github.io/AeroSpace/goodness#show-aerospace-workspaces-in-sketchybar
+exec-on-workspace-change = ['/bin/bash', '-c',
+    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+]
+
 # Start AeroSpace at login
 start-at-login = false
 
@@ -60,7 +66,7 @@ inner.horizontal = 0
 inner.vertical =   0
 outer.left =       0
 outer.bottom =     0
-outer.top =        0
+outer.top =        36  # leave room for SketchyBar (bar height in sketchybarrc)
 outer.right =      0
 
 # 'main' binding mode declaration
@@ -125,15 +131,15 @@ ctrl-8 = 'workspace 8'
 ctrl-9 = 'workspace 9'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-ctrl-cmd-1 = 'move-node-to-workspace 1'
-ctrl-cmd-2 = 'move-node-to-workspace 2'
-ctrl-cmd-3 = 'move-node-to-workspace 3'
-ctrl-cmd-4 = 'move-node-to-workspace 4'
-ctrl-cmd-5 = 'move-node-to-workspace 5'
-ctrl-cmd-6 = 'move-node-to-workspace 6'
-ctrl-cmd-7 = 'move-node-to-workspace 7'
-ctrl-cmd-8 = 'move-node-to-workspace 8'
-ctrl-cmd-9 = 'move-node-to-workspace 9'
+ctrl-cmd-1 = ['move-node-to-workspace 1', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-2 = ['move-node-to-workspace 2', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-3 = ['move-node-to-workspace 3', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-4 = ['move-node-to-workspace 4', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-5 = ['move-node-to-workspace 5', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-6 = ['move-node-to-workspace 6', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-7 = ['move-node-to-workspace 7', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-8 = ['move-node-to-workspace 8', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
+ctrl-cmd-9 = ['move-node-to-workspace 9', 'exec-and-forget sketchybar --trigger aerospace_workspace_change']
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 ctrl-tab = 'workspace-back-and-forth'

@@ -34,6 +34,11 @@ main() {
   log "Linking managed fonts into ~/.fonts"
   link_tree_files "${REPO_ROOT}/fonts/.fonts" "${HOME}/.fonts" "${backup_root}"
 
+  if [[ "${PLATFORM_OS}" == "macos" ]] && command_exists sketchybar; then
+    log "Restarting SketchyBar with the linked config"
+    brew services restart sketchybar >/dev/null 2>&1 || warn "Could not restart SketchyBar service."
+  fi
+
   log "Stow apply complete."
 }
 

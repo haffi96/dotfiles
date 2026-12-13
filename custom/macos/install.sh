@@ -36,3 +36,19 @@ if [[ -e "${legacy_aerospace_conf}" || -L "${legacy_aerospace_conf}" ]]; then
   backup_conflict "${legacy_aerospace_conf}" "${local_backup_root}"
   log "Removed legacy AeroSpace config ${legacy_aerospace_conf} (conflicts with ${xdg_aerospace_conf})"
 fi
+
+# SketchyBar (status bar integrated with AeroSpace).
+# Config is stowed from home/.config/sketchybar.
+log "Setting up SketchyBar."
+if ! brew list sketchybar >/dev/null 2>&1; then
+  brew tap FelixKratz/formulae
+  brew trust --formula felixkratz/formulae/sketchybar 2>/dev/null || true
+  brew install felixkratz/formulae/sketchybar
+fi
+for font_cask in font-sketchybar-app-font font-hack-nerd-font; do
+  brew list --cask "${font_cask}" >/dev/null 2>&1 || brew install --cask "${font_cask}"
+done
+
+# SketchyBar replaces the native menu bar, so auto-hide it.
+defaults write NSGlobalDomain _HIHideMenuBar -bool true
+# The SketchyBar service is (re)started at the end of stow_apply.sh, once its config is linked.
