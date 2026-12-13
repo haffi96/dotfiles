@@ -49,6 +49,7 @@ The base installer always runs these scripts in order:
 - `home` -> `~/.zshrc`, `~/.profile`, and `~/.config/aerospace/aerospace.toml` (macOS)
 - Machine-specific shell config goes in `~/.zshrc.local` (untracked, sourced at the end of `.zshrc`)
 - macOS: AeroSpace config is linked only at `~/.config/aerospace/aerospace.toml`; any `~/.aerospace.toml` is moved to `~/.dotfiles-backups` (AeroSpace errors if both exist)
+- macOS: SketchyBar config is stowed to `~/.config/sketchybar` (workspaces driven by AeroSpace's `exec-on-workspace-change`); the installer installs SketchyBar + fonts, auto-hides the native menu bar, and restarts the `sketchybar` service after stow
 - `git` -> `~/.gitconfig`
 - `scripts` -> `~/.local/bin/*`
 - `fonts` -> `~/.fonts/*` (linked directly for idempotency)
